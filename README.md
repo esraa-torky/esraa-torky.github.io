@@ -1,6 +1,6 @@
 # Esraa Torky
 
-Personal website: Odoo functional consultant and Python developer in Istanbul.
+Personal website: software engineer in Istanbul.
 
 Live at https://esraa-torky.github.io
 
