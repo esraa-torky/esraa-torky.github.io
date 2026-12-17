@@ -11,6 +11,15 @@
   var current = -1;
   var openIdx = null;
   var ticking = false;
+  // Viewport height, kept steady: phone address bars and embedded previews change the
+  // height without any scrolling, and the walker must not react to that.
+  var vh = window.innerHeight, vw = window.innerWidth;
+  var band = null; // visible slice of the page when it sits inside a frame that does not scroll itself
+  function framed() { return document.documentElement.scrollHeight - window.innerHeight < 4; }
+  function focusAt() {
+    if (band && framed()) return band;
+    return vh * 0.45;
+  }
 
   // Stop centres on the path, in map coordinates.
   var PTS = stops.map(function (s) { return [+s.dataset.x, +s.dataset.y]; });
@@ -48,7 +57,7 @@
   function update() {
     ticking = false;
     var r = map.getBoundingClientRect();
-    var focusY = window.innerHeight * 0.45;
+    var focusY = focusAt();
     if (wide.matches) {
       var y = Math.max(FIRST, Math.min(LAST, focusY - r.top));
       var k = 0;
@@ -89,6 +98,7 @@
       return m.top - top + m.height / 2;
     });
     var h = map.offsetHeight;
+    road.h = h;
     var d = 'M' + CX + ' 0 L' + CX + ' ' + road.ys[0].toFixed(1);
     for (var n = 1; n < road.ys.length; n++) {
       var y0 = road.ys[n - 1], y1 = road.ys[n], g = y1 - y0, sw = n % 2 ? SWAY : -SWAY;
@@ -123,7 +133,7 @@
   function placeRoadWalker() {
     var p = roadAt(road.y);
     walker.style.left = (p.x - 22) + 'px';
-    walker.style.top = (road.y - 50) + 'px';
+    walker.style.top = Math.min(road.y - 50, road.h - 60) + 'px';
     // Lean a little into the bends, like walking a winding path.
     walker.style.setProperty('--lean', Math.max(-12, Math.min(12, p.dx * 40)).toFixed(1) + 'deg');
     roadSvg.querySelector('.road-done').setAttribute('stroke-dasharray', (p.f * 100).toFixed(2) + ' 100');
@@ -148,19 +158,48 @@
     requestAnimationFrame(stepRoad);
   }
   function rebuild() { buildRoad(); onScroll(); }
-  if (window.ResizeObserver) new ResizeObserver(function () { rebuild(); }).observe(map);
+  var lastW = -1, lastH = -1;
+  function mapChanged() {
+    var w = map.offsetWidth, h = map.offsetHeight;
+    if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 2) return;
+    lastW = w; lastH = h;
+    rebuild();
+  }
+  if (window.ResizeObserver) new ResizeObserver(mapChanged).observe(map);
+  window.addEventListener('load', mapChanged);
+  // Inside a preview frame that grows to the page's full height, scroll events never fire.
+  // There, follow which part of the page is on screen instead.
+  if (window.IntersectionObserver) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = stops.indexOf(en.target);
+        if (en.isIntersecting) seen[i] = [en.intersectionRect.top, en.intersectionRect.bottom];
+        else delete seen[i];
+      });
+      var lo = Infinity, hi = -Infinity;
+      Object.keys(seen).forEach(function (k) { lo = Math.min(lo, seen[k][0]); hi = Math.max(hi, seen[k][1]); });
+      band = hi > lo ? lo + (hi - lo) * 0.45 : null;
+      if (framed()) onScroll();
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    stops.forEach(function (st) { io.observe(st); });
+  }
   else window.addEventListener('load', rebuild);
   if (wide.addEventListener) wide.addEventListener('change', function () { walker.classList.remove('is-walking', 'is-back'); rebuild(); });
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === vw) return; // height-only change: no scrolling happened
+    vw = window.innerWidth; vh = window.innerHeight;
+    onScroll();
+  });
 
   function scrollToStop(k) {
     k = Math.max(0, Math.min(stops.length - 1, k));
     var top = wide.matches
       ? window.scrollY + map.getBoundingClientRect().top + PTS[k][1]
       : window.scrollY + stops[k].querySelector('.marker').getBoundingClientRect().top + 24;
-    window.scrollTo({ top: Math.max(0, top - window.innerHeight * 0.45), behavior: reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top: Math.max(0, top - focusAt()), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   function setOpen(k) {
