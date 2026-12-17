@@ -357,15 +357,16 @@ a:hover{color:var(--ink)}
   .w-hero-art{width:250px;height:250px}
   .w-hero-art .polaroid{left:70px;transform:rotate(2.5deg) scale(.9);transform-origin:top left}
   .w-hero-art .character{top:160px}
-  /* Project steps: a 3 by 3 grid instead of a sideways scroller */
-  .steps-card{padding:24px 12px}
-  .steps-track{min-width:0;padding-top:0}
-  .mini-walker{display:none}
-  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:12px}
-  .steps li::after{display:none}
+  /* Project steps: the same walking line as on the laptop, swiped sideways */
+  .steps-card{padding:24px 0 16px;gap:20px}
+  .steps-scroll{scroll-snap-type:x proximity;scrollbar-width:none;padding:0 12px}
+  .steps-scroll::-webkit-scrollbar{display:none}
+  .steps-track{min-width:690px;padding-top:58px}
+  .steps li{scroll-snap-align:center}
+  .steps li::after{top:29px}
   .step-dot{width:44px;height:44px}
-  .step-name{font-size:14px}
-  .step-panel{margin:0}
+  .step-name{font-size:13px}
+  .step-panel{margin:0 12px}
   /* Clients: a sideways row of chips, details right under it */
   .clients{padding:12px;gap:0}
   .client-list{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:8px;scroll-snap-type:x proximity}
