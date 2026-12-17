@@ -127,7 +127,7 @@ a:hover{color:var(--ink)}
 .more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--accent);cursor:pointer}
 .more:hover{color:var(--ink)}
 .uni{display:flex;align-items:center;gap:14px}
-.org-logo{display:block;height:44px;width:auto;margin-bottom:10px}
+.org-logo{display:block;align-self:flex-start;height:44px;width:auto;max-width:100%;object-fit:contain;margin-bottom:10px}
 .grad-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:8px}
 .logo-slot{width:52px;height:52px;flex-shrink:0;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
 .logo-slot img{width:100%;height:100%;object-fit:contain;padding:4px}
