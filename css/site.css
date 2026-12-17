@@ -118,7 +118,7 @@ a:hover{color:var(--ink)}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
 .stop{display:contents}
 .stop-body{position:absolute;left:var(--x);top:var(--y);width:500px;display:flex;gap:24px;align-items:center}
-.stop-body.boxed{width:440px}
+.stop-body.solo{width:236px}
 .stop-text{width:236px;flex-shrink:0;display:flex;flex-direction:column;gap:8px}
 .stop-card{width:440px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s ease-out}
 .stop.is-current .stop-card{border:2px solid var(--coral);padding:25px 27px}
@@ -306,7 +306,7 @@ a:hover{color:var(--ink)}
   .walker.is-back{scale:-1 1}
   .stop{display:block;position:relative}
   .marker{left:-64px;top:0;z-index:1}
-  .stop-body,.stop-body.boxed{position:static;width:auto;flex-wrap:wrap}
+  .stop-body,.stop-body.solo{position:static;width:auto;flex-wrap:wrap}
   .stop-card{width:100%;max-width:560px}
   .stop-text{width:auto;flex:1 1 236px;max-width:560px}
   .stack{order:2}
