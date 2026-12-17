@@ -16,6 +16,7 @@
       b.setAttribute('aria-pressed', k === step ? 'true' : 'false');
     });
     stepInfo.forEach(function (el, k) { el.hidden = k !== step; });
+    document.querySelector('.step-panel').style.setProperty('--p', ((step + 1) * 100 / stepBtns.length).toFixed(2) + '%');
     walker.style.setProperty('--walk', ((step + 0.5) * 100 / stepBtns.length).toFixed(3) + '%');
     // On a narrow screen the steps scroll sideways: keep the current one in the middle.
     if (scroller.scrollWidth > scroller.clientWidth + 2) {
