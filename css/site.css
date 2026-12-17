@@ -186,6 +186,11 @@ a:hover{color:var(--ink)}
 .is-current .step-dot{background:var(--coral);color:var(--ink);border:0;box-shadow:0 0 0 6px rgba(232,130,95,.22)}
 .is-current .step-name{font-weight:700}
 .step-panel{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:0 8px;padding:28px 32px;background:var(--bg);border-radius:16px;min-height:150px}
+.step-panel.slide-l{animation:slide-l .28s ease-out}
+.step-panel.slide-r{animation:slide-r .28s ease-out}
+@keyframes slide-l{from{opacity:.3;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slide-r{from{opacity:.3;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.proj-dots{display:none}
 .step-panel h3{margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
 .step-panel p{margin:0;font-size:17px;line-height:1.5;color:var(--muted);max-width:640px}
 .step-info{display:flex;flex-direction:column;gap:6px}
@@ -339,7 +344,13 @@ a:hover{color:var(--ink)}
   .mini-box{position:static;margin-top:10px;margin-bottom:-2px}
   .mini-body{padding-bottom:12px}
   .facts dd{font-size:15px}
-  .projects,.trays{grid-template-columns:1fr}
+  .trays{grid-template-columns:1fr}
+  .projects{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:14px 18px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .projects::-webkit-scrollbar{display:none}
+  .project{flex:0 0 84%;scroll-snap-align:center}
+  .proj-dots{display:flex;justify-content:center;gap:8px;padding-bottom:4px}
+  .proj-dots span{width:7px;height:7px;border-radius:50%;background:var(--line-2);transition:background .2s,transform .2s}
+  .proj-dots span.on{background:var(--accent);transform:scale(1.25)}
   .facts3{flex-direction:column}
   .timeline{padding:28px 20px}
   .stop-card,.stop.is-current .stop-card{padding:20px}
