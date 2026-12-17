@@ -235,6 +235,11 @@ a:hover{color:var(--ink)}
 .timeline li:last-child .what{padding-bottom:0}
 .what h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
 .what .where{margin-top:2px;font-size:15px}
+.what .where a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.what .where a:hover{color:var(--accent);text-decoration-color:currentColor}
+.site-link{display:inline-flex;align-self:flex-start;align-items:center;gap:4px;margin-top:4px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;padding:6px 0;min-height:32px}
+.site-link:hover{text-decoration:underline;text-underline-offset:3px}
+.site-link svg{flex-shrink:0}
 .what p{margin:8px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
 .what .tools{margin-top:10px}
 
