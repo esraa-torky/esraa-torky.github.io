@@ -61,6 +61,10 @@
       walker.classList.toggle('is-walking', t > 0.05 && t < 0.95);
       progress.setAttribute('stroke-dasharray', (p.f * 100).toFixed(2) + ' 100');
       setCurrent(t > 0.5 ? k + 1 : k);
+    } else if (road.ok) {
+      road.target = Math.max(road.ys[0], Math.min(road.ys[road.ys.length - 1], focusY - r.top));
+      if (reduce || road.y === null) { road.y = road.target; placeRoadWalker(); }
+      else if (!road.anim) { road.anim = true; requestAnimationFrame(stepRoad); }
     } else {
       var best = 0, bestD = Infinity;
       stops.forEach(function (st, n) {
@@ -71,6 +75,82 @@
       setCurrent(best);
     }
   }
+
+  // Phone and tablet: a winding road down the left side, and the character walks it as you scroll.
+  var roadSvg = document.getElementById('road');
+  var road = { ok: false, ys: [], table: [], y: null, target: 0, anim: false, moved: 0 };
+  var CX = 24, SWAY = 18;
+  function buildRoad() {
+    road.ok = false;
+    if (wide.matches || !roadSvg) { map.classList.remove('has-road'); walker.style.transform = ''; return; }
+    var top = map.getBoundingClientRect().top;
+    road.ys = stops.map(function (st) {
+      var m = st.querySelector('.marker').getBoundingClientRect();
+      return m.top - top + m.height / 2;
+    });
+    var h = map.offsetHeight;
+    var d = 'M' + CX + ' 0 L' + CX + ' ' + road.ys[0].toFixed(1);
+    for (var n = 1; n < road.ys.length; n++) {
+      var y0 = road.ys[n - 1], y1 = road.ys[n], g = y1 - y0, sw = n % 2 ? SWAY : -SWAY;
+      d += ' C' + (CX + sw) + ' ' + (y0 + g * 0.3).toFixed(1) + ' ' + (CX + sw) + ' ' + (y0 + g * 0.7).toFixed(1) + ' ' + CX + ' ' + y1.toFixed(1);
+    }
+    roadSvg.setAttribute('width', 60);
+    roadSvg.setAttribute('height', h);
+    roadSvg.setAttribute('viewBox', '0 0 60 ' + h);
+    Array.prototype.forEach.call(roadSvg.querySelectorAll('path'), function (pth) { pth.setAttribute('d', d); });
+    var done = roadSvg.querySelector('.road-done');
+    var len = done.getTotalLength();
+    road.table = [];
+    for (var q = 0; q <= 600; q++) {
+      var pt = done.getPointAtLength(len * q / 600);
+      road.table.push([pt.y, pt.x, q / 600]);
+    }
+    map.classList.add('has-road');
+    road.ok = true;
+    road.y = null;
+  }
+  function roadAt(y) {
+    var tb = road.table;
+    for (var j = 1; j < tb.length; j++) {
+      if (tb[j][0] >= y) {
+        var a = tb[j - 1], b = tb[j], t = (y - a[0]) / ((b[0] - a[0]) || 1);
+        return { x: a[1] + (b[1] - a[1]) * t, f: a[2] + (b[2] - a[2]) * t, dx: (b[1] - a[1]) / ((b[0] - a[0]) || 1) };
+      }
+    }
+    var z = tb[tb.length - 1];
+    return { x: z[1], f: 1, dx: 0 };
+  }
+  function placeRoadWalker() {
+    var p = roadAt(road.y);
+    walker.style.left = (p.x - 22) + 'px';
+    walker.style.top = (road.y - 50) + 'px';
+    // Lean a little into the bends, like walking a winding path.
+    walker.style.setProperty('--lean', Math.max(-12, Math.min(12, p.dx * 40)).toFixed(1) + 'deg');
+    roadSvg.querySelector('.road-done').setAttribute('stroke-dasharray', (p.f * 100).toFixed(2) + ' 100');
+    var k = 0;
+    while (k < road.ys.length - 1 && road.ys[k + 1] <= road.y + 30) k++;
+    setCurrent(k);
+  }
+  function stepRoad() {
+    var gap = road.target - road.y;
+    if (Math.abs(gap) < 0.6) {
+      road.y = road.target; road.anim = false;
+      walker.classList.remove('is-walking');
+      placeRoadWalker();
+      return;
+    }
+    // Walk at a steady pace towards where you scrolled, never teleport.
+    var stepLen = Math.max(1.5, Math.min(Math.abs(gap) * 0.14, 26));
+    road.y += gap > 0 ? Math.min(stepLen, gap) : Math.max(-stepLen, gap);
+    walker.classList.add('is-walking');
+    walker.classList.toggle('is-back', gap < 0);
+    placeRoadWalker();
+    requestAnimationFrame(stepRoad);
+  }
+  function rebuild() { buildRoad(); onScroll(); }
+  if (window.ResizeObserver) new ResizeObserver(function () { rebuild(); }).observe(map);
+  else window.addEventListener('load', rebuild);
+  if (wide.addEventListener) wide.addEventListener('change', function () { walker.classList.remove('is-walking', 'is-back'); rebuild(); });
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);

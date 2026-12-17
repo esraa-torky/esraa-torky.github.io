@@ -113,6 +113,8 @@ a:hover{color:var(--ink)}
 .map-path{position:absolute;left:0;top:0}
 .walker{position:absolute;width:70px;height:91px;pointer-events:none;will-change:left,top}
 .walker.is-walking{animation:bob .45s ease-in-out infinite alternate}
+.road{display:none}
+@keyframes waddle{from{transform:rotate(calc(var(--lean,0deg) - 6deg)) translateY(0)}to{transform:rotate(calc(var(--lean,0deg) + 6deg)) translateY(-4px)}}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
 .stop{display:contents}
 .stop-body{position:absolute;left:var(--x);top:var(--y);width:500px;display:flex;gap:24px;align-items:center}
@@ -125,6 +127,7 @@ a:hover{color:var(--ink)}
 .more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;background:none;border:0;font:600 15px var(--sans);color:var(--accent);cursor:pointer}
 .more:hover{color:var(--ink)}
 .uni{display:flex;align-items:center;gap:14px}
+.grad-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:8px}
 .logo-slot{width:52px;height:52px;flex-shrink:0;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden}
 .logo-slot img{width:100%;height:100%;object-fit:contain;padding:4px}
 
@@ -213,6 +216,9 @@ a:hover{color:var(--ink)}
 .client-info .list{margin-top:12px}
 .chips{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:6px 12px;background:var(--bg);border-radius:999px;font-size:14px}
+.brands{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.brands li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px 8px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:12px;line-height:1.25;color:var(--muted)}
+.brands img{height:34px;width:100%;object-fit:contain}
 .small{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 
 .timeline{list-style:none;margin:0;padding:40px 44px}
@@ -281,9 +287,19 @@ a:hover{color:var(--ink)}
   /* Journey: the winding map becomes a simple vertical trail */
   .map{width:auto;height:auto;display:flex;flex-direction:column;gap:28px;padding-left:64px}
   .map::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;border-left:3px dotted #CDBFAD}
-  .map-path,.walker{display:none}
+  .map-path{display:none}
+  .map:not(.has-road) .walker{display:none}
+  .map.has-road::before{display:none}
+  .road{display:block;position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}
+  .road path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .road-bed{stroke:#EFE5D8;stroke-width:22}
+  .road-line{stroke:#D8CBB9;stroke-width:2;stroke-dasharray:2 9}
+  .road-done{stroke:var(--coral);stroke-width:4;opacity:.55}
+  .walker{width:44px;height:57px;z-index:3;transform:rotate(var(--lean,0deg));transform-origin:50% 90%;transition:none}
+  .walker.is-walking{animation:waddle .32s ease-in-out infinite alternate}
+  .walker.is-back{scale:-1 1}
   .stop{display:block;position:relative}
-  .marker{left:-64px;top:0}
+  .marker{left:-64px;top:0;z-index:1}
   .stop-body,.stop-body.boxed{position:static;width:auto;flex-wrap:wrap}
   .stop-card{width:100%;max-width:560px}
   .stop-text{width:auto;flex:1 1 236px;max-width:560px}
