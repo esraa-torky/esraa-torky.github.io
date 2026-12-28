@@ -71,7 +71,7 @@ a.pn-li:hover{text-decoration:underline;color:#0A66C2}
 .fb-say{margin:0;font:700 30px/1.18 var(--display);letter-spacing:-.015em;outline:none}
 .fb-q{margin:0;font:700 26px/1.2 var(--display);letter-spacing:-.015em;outline:none}
 .fb-honest{margin-top:auto;font-size:23px;transform:rotate(-1.5deg);transform-origin:left}
-.fb-stamp{position:absolute;top:270px;padding:0 16px 4px;border:3px solid;border-radius:12px;background:rgba(255,255,255,.88);font:700 36px/1.1 var(--hand);pointer-events:none;opacity:0}
+.fb-stamp{position:absolute;z-index:2;top:270px;padding:0 16px 4px;border:3px solid;border-radius:12px;background:rgba(255,255,255,.88);font:700 36px/1.1 var(--hand);pointer-events:none;opacity:0}
 .fb-stamp.yes{left:34px;color:var(--accent);border-color:var(--coral);transform:rotate(-12deg)}
 .fb-stamp.no{right:34px;color:#3A3A3C;border-color:#A1A1A6;transform:rotate(10deg)}
 
@@ -263,3 +263,34 @@ textarea.fb-fld{resize:none}
   .say-card>div:first-child{flex:none}
   .say-desk{height:180px}
 }
+
+/* ---------- Swiping: show which answer a swipe gives ---------- */
+.fb-card.top.lean-yes{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral),0 14px 34px rgba(0,0,0,.07)}
+.fb-card.top.lean-no{border-color:#8E8E93;box-shadow:0 0 0 2px #8E8E93,0 14px 34px rgba(0,0,0,.07)}
+.fb-round{transition:transform .15s ease-out}
+.fb-round.is-hot{transform:scale(1.12);border-color:var(--ink)}
+.fb-round.yes.is-hot{border-color:var(--accent)}
+.fb-phone-hint{display:none}
+.fb-phone-hint[hidden]{display:none !important}
+@media (max-width:600px){
+  /* Once started: intro steps aside, the card and both buttons share one screen */
+  body.fb-going .fb-intro{display:none}
+  body.fb-going .fb-grid{gap:0}
+  .fb-desk{scroll-margin-top:8px;gap:16px;padding-top:20px}
+  .fb-phone-hint:not([hidden]){position:static;display:flex;justify-content:space-between;width:100%;max-width:400px;margin:-4px 0 -6px;padding:0 4px;font:600 22px/1.1 var(--hand);color:var(--accent);pointer-events:none}
+  .fb-stage,.fb-card.top{min-height:480px}
+  .fb-stage:has(.grab){min-height:0}
+  .fb-card.top.grab{min-height:340px}
+  .grab .fb-ask{margin-top:48px}
+  .grab .fb-stamp{top:16px;font-size:30px}
+  .grab .fb-stamp.yes{left:20px}
+  .grab .fb-stamp.no{right:20px}
+  .fb-acts{gap:32px}
+}
+@media (prefers-reduced-motion:reduce){.fb-round{transition:none}}
+
+/* Back on the statement cards, and the answer given before */
+.fb-back{position:absolute;left:20px;bottom:16px;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;border:0;background:none;color:#3A3A3C;font:500 15px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.grab .fb-honest{align-self:flex-end;margin-bottom:-4px}
+.fb-was{margin:12px 0 0;font-size:14px;color:#3A3A3C}
+.fb-was b{color:var(--ink)}

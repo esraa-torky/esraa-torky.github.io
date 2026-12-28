@@ -45,6 +45,7 @@
   function icon(k) { return '<svg width="26" height="26" viewBox="0 0 24 24" ' + P + ' aria-hidden="true">' + ICONS[k] + '</svg>'; }
 
   var esc = NOTES.esc;
+  function phone() { return window.matchMedia && window.matchMedia('(max-width: 600px)').matches; }
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var root = document.getElementById('fb');
@@ -54,7 +55,7 @@
   var backs = root.querySelectorAll('.fb-card.back');
   var dots = root.querySelector('.fb-dots');
   var acts = root.querySelector('.fb-acts');
-  var hints = root.querySelectorAll('.fb-hint');
+  var hints = root.querySelectorAll('.fb-hint, .fb-phone-hint');
   var endHead = root.querySelector('.fb-endhead');
   var endActs = root.querySelector('.fb-endacts');
   var psst = root.querySelector('.fb-psst');
@@ -118,7 +119,9 @@
       return '<span class="fb-stamp yes" aria-hidden="true">agree</span><span class="fb-stamp no" aria-hidden="true">not quite</span>' +
         '<span class="fb-ico" aria-hidden="true" style="background:' + NOTES.BADGE[s.rel] + '">' + icon(c[0]) + '</span>' +
         '<p class="kick">' + NOTES.relLabel(s.rel) + ' · card ' + (j + 1) + ' of 6</p>' +
+        '<button type="button" class="fb-back" data-act="back"><svg width="16" height="16" viewBox="0 0 24 24" ' + P + ' aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>' +
         '<p class="fb-ask">Do you agree?</p><h2 id="fb-say" class="fb-say" tabindex="-1">' + c[1] + '</h2>' +
+        (s.answers[j] ? '<p class="fb-was">Your answer: <b>' + { yes: 'agree', no: 'not quite', skip: 'skipped' }[s.answers[j]] + '</b>. Swipe again to change it.</p>' : '') +
         '<p class="fb-hand fb-honest">be honest, I can take it</p>';
     }
     if (k === 'traits') {
@@ -199,6 +202,8 @@
     }
     acts.hidden = k !== 'stmt';
     hints.forEach(function (h) { h.hidden = k !== 'stmt'; });
+    // Phones: once someone starts, the intro steps aside so the card fills the screen.
+    document.body.classList.toggle('fb-going', s.i > 0);
     endHead.hidden = endActs.hidden = k !== 'end';
     if (k === 'end') {
       var first = s.show === 'named' ? (s.name.trim().split(/\s+/)[0] || '') : '';
@@ -216,7 +221,8 @@
     save();
     if (focus && touched) {
       var f = k === 'end' ? endHead.querySelector('h2') : document.getElementById('fb-say');
-      if (f) f.focus({ preventScroll: false });
+      if (f) f.focus({ preventScroll: phone() });
+      if (phone()) root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
     }
   }
 
@@ -224,7 +230,7 @@
     card.querySelectorAll('[data-who]').forEach(function (b) {
       b.onclick = function () {
         var w = b.getAttribute('data-who');
-        leave(1, function () { var keep = s.website; s = blank(); s.website = keep; s.rel = w; s.i = 1; say(b.querySelector('b').textContent + '. Card 2 of ' + STEPS + '.'); });
+        leave(1, function () { if (w !== s.rel) { var keep = s.website; s = blank(); s.website = keep; s.rel = w; } s.i = 1; say(b.querySelector('b').textContent + '. Card 2 of ' + STEPS + '.'); });
       };
     });
     card.querySelectorAll('[data-trait]').forEach(function (b) {
@@ -320,19 +326,27 @@
     if (e.target.closest('button, a, input, textarea')) return;
     var x0 = e.clientX, y0 = e.clientY, dx = 0, dy = 0;
     var yes = card.querySelector('.fb-stamp.yes'), no = card.querySelector('.fb-stamp.no');
+    var need = phone() ? 80 : NEED;
+    var btnYes = root.querySelector('[data-say="yes"]'), btnNo = root.querySelector('[data-say="no"]');
     card.setPointerCapture && card.setPointerCapture(e.pointerId);
     card.style.transition = 'none';
     function move(ev) {
       dx = ev.clientX - x0; dy = ev.clientY - y0;
-      var pull = Math.min(1, Math.abs(dx) / NEED);
+      var pull = Math.min(1, Math.abs(dx) / need);
       card.style.transform = 'translate(' + dx + 'px, ' + dy * 0.25 + 'px) rotate(' + (dx / 22 - 1) + 'deg)';
       yes.style.opacity = dx > 0 ? pull : 0; no.style.opacity = dx < 0 ? pull : 0;
+      // Show which answer this swipe will give: the card edge and the matching button light up.
+      var lean = Math.abs(dx) < 24 ? '' : dx > 0 ? 'yes' : 'no';
+      card.classList.toggle('lean-yes', lean === 'yes'); card.classList.toggle('lean-no', lean === 'no');
+      btnYes.classList.toggle('is-hot', lean === 'yes'); btnNo.classList.toggle('is-hot', lean === 'no');
       backs.forEach(function (b, n) { b.style.transform = 'translate(0,0) rotate(' + ((n ? 4.5 : -3.5) * (1 - pull * 0.5)) + 'deg)'; });
     }
     function up() {
       card.removeEventListener('pointermove', move); card.removeEventListener('pointerup', up); card.removeEventListener('pointercancel', up);
-      if (Math.abs(dx) > NEED) { answer(dx > 0 ? 'yes' : 'no'); return; }
-      card.style.transition = calm ? 'none' : 'transform .28s cubic-bezier(.2,.8,.2,1)';
+      btnYes.classList.remove('is-hot'); btnNo.classList.remove('is-hot');
+      if (Math.abs(dx) > need) { answer(dx > 0 ? 'yes' : 'no'); return; }
+      card.classList.remove('lean-yes', 'lean-no');
+      card.style.transition = calm ? 'none' : 'transform .3s cubic-bezier(.2,.8,.2,1)';
       card.style.transform = ''; yes.style.opacity = 0; no.style.opacity = 0;
       backs.forEach(function (b) { b.style.transform = ''; });
     }
