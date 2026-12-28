@@ -238,3 +238,13 @@ textarea.fb-fld{resize:none}
 .notes-nav button:focus-visible .tip{opacity:1}
 @media (hover:hover){.notes-nav button:hover:not([disabled]) .tip{opacity:1}}
 .pnote.empty .say-ghost{margin-top:8px;background:#fff;font-family:var(--sans);cursor:pointer}
+
+/* ---------- Ways in: home note and Work shortcut ---------- */
+.hello-note{align-self:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:4px 8px;font:600 26px/1.1 var(--hand);color:var(--accent);text-decoration:none;transform:rotate(-3deg);transition:transform .2s ease-out}
+.hello-note .arrow{width:22px;height:22px}
+.hello-note:hover{color:var(--accent);transform:rotate(-3deg) translateX(4px)}
+.hello-note:hover span,.hello-note:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.text-link.jump{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box}
+.text-link.jump .arrow{width:16px;height:16px}
+@media (max-width:960px){.hello-note{margin-left:0;align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){.hello-note:hover{transform:rotate(-3deg)}}
