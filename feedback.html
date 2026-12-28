@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave feedback — Esraa Torky</title>
+<meta name="description" content="Worked with Esraa Torky? Swipe through a few cards and leave a note.">
+<link rel="icon" href="images/esraa.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/feedback.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap fb-page">
+  <header class="nav">
+    <a class="brand" href="index.html">Esraa Torky</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="journey.html">The journey</a>
+      <a href="work.html">Work</a>
+      <a class="pill" href="#" data-contact>Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="main" class="fb-grid">
+    <section class="fb-intro" aria-labelledby="fb-h1">
+      <span class="kick">Feedback</span>
+      <h1 id="fb-h1">Worked with me? Share your feedback.</h1>
+      <p class="lead">Each card is one statement about working with me. Swipe right if you agree, left if you don’t. It takes about a minute, and you can add a note at the end.</p>
+      <p class="fb-hand fb-promise">no wrong answers here, promise</p>
+      <p class="fb-keys">On a keyboard: <kbd>→</kbd> agree <kbd>←</kbd> not quite <kbd>↓</kbd> skip</p>
+      <p class="fb-privacy"><b>Your note comes to me first.</b> You choose whether it appears on my site, with or without your name.</p>
+    </section>
+
+    <section id="fb" class="fb-desk" aria-label="Feedback cards">
+      <div class="fb-hint left" aria-hidden="true" hidden><span class="fb-hand">not quite</span><svg width="80" height="44" viewBox="0 0 80 44" fill="none" stroke="#B4532A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(-1 1) translate(-80 0)"><path d="M6 34 C 22 8, 52 4, 74 16"/><path d="M66 8 L75 16 L64 21"/></g></svg></div>
+      <div class="fb-hint right" aria-hidden="true" hidden><span class="fb-hand">agree!</span><svg width="80" height="44" viewBox="0 0 80 44" fill="none" stroke="#B4532A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34 C 22 8, 52 4, 74 16"/><path d="M66 8 L75 16 L64 21"/></svg></div>
+
+      <div class="fb-dots" aria-hidden="true"></div>
+      <div class="fb-endhead" hidden>
+        <h2 tabindex="-1">Thank you!</h2>
+        <p class="fb-hand">here’s how your note will look on my site</p>
+      </div>
+
+      <div class="fb-stage">
+        <div class="fb-card back" aria-hidden="true"></div>
+        <div class="fb-card back" aria-hidden="true"><span class="tape"></span></div>
+        <div class="fb-card top"></div>
+      </div>
+
+      <div class="fb-acts" hidden>
+        <div class="fb-act"><button type="button" class="fb-round" data-say="no" aria-label="Not quite"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>Not quite</div>
+        <div class="fb-act"><button type="button" class="fb-skip" data-say="skip">Skip</button></div>
+        <div class="fb-act"><button type="button" class="fb-round yes" data-say="yes" aria-label="Agree"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></button>Agree</div>
+      </div>
+      <div class="fb-endacts" hidden>
+        <button type="button" class="fb-skip" data-act="restart">Start again</button>
+        <a class="fb-cta" href="work.html#feedback">See where it goes <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <img class="fb-avatar character" src="images/esraa.svg" width="104" height="135" alt="">
+      <p class="fb-hand fb-psst" aria-hidden="true">psst, it’s anonymous if you want</p>
+      <p class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Esraa Torky · Istanbul</span>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="work.html">Work</a><a href="#" data-contact>Get in touch</a></nav>
+  </footer>
+</div>
+<script src="js/site.js"></script>
+<script src="js/feedback-config.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/feedback.js"></script>
+</body>
+</html>

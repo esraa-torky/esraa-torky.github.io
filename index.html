@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/feedback.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,8 +60,27 @@
         <span class="go">See my work<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
     </div>
+
+    <section class="say-card" aria-labelledby="h-say">
+      <div>
+        <span class="kick">Feedback</span>
+        <h2 id="h-say">What people say</h2>
+        <p>Notes from clients, teammates and the people I volunteered with. Worked with me? I’d love to hear from you.</p>
+        <div class="say-links">
+          <a class="go" href="work.html#feedback" data-say-read hidden>Read the notes<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="say-ghost" href="feedback.html">Leave a note</a>
+        </div>
+      </div>
+      <div class="say-desk" aria-hidden="true">
+        <span class="sheet a"></span><span class="sheet b"></span>
+        <span class="sheet c"><span class="tape"></span><span class="pn-rel" style="color:#A8481F">Feedback</span><span class="say-quote">No notes here yet. If we’ve worked together, yours could be the first one.</span><span class="pn-words">your words go here</span></span>
+      </div>
+    </section>
   </main>
 </div>
 <script src="js/site.js"></script>
+<script src="js/feedback-config.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/home-notes.js"></script>
 </body>
 </html>

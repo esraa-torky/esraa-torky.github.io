@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/feedback.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -169,6 +170,32 @@
     <p class="lead" style="max-width:none;font-size:15px">Smaller projects include Improvision, <span class="nowrap">Lexus Tailors<a class="site-icon" href="https://www.lexustailors.com/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only">Lexus Tailors website (opens in a new tab)</span></a></span>, <span class="nowrap">Uniform Spot<a class="site-icon" href="https://www.linkedin.com/company/spotuniform/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg><span class="sr-only">Uniform Spot LinkedIn page (opens in a new tab)</span></a></span>, Alrowad, Albaraka, Choco Zuma and more, from equipment rental to version migrations.</p>
   </section>
 
+  <section id="feedback" class="section" aria-labelledby="h-feedback">
+    <div class="section-head">
+      <h2 id="h-feedback" class="h2">What people say about working with me</h2>
+      <p class="lead">Notes from clients, teammates, managers and the people I volunteered with. I only show the ones people agreed to share.</p>
+    </div>
+    <div class="pinboard notes-box" id="notes">
+      <div class="notes-side">
+        <div class="notes-filter" role="group" aria-label="Show notes from" hidden></div>
+        <p class="notes-swipe" aria-hidden="true" hidden>swipe the note to read the next one →</p>
+        <div class="notes-ask">
+          <h3>Worked with me?</h3>
+          <p>It takes about a minute. Swipe a few cards, add a note if you like, and choose whether your name appears.</p>
+          <a class="fb-cta" href="feedback.html">Leave a note <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="notes-main">
+        <div class="notes-deck" aria-roledescription="note deck" aria-live="polite"></div>
+        <div class="notes-nav" hidden>
+          <button type="button" data-move="-1" aria-label="Previous note" aria-describedby="tip-prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span class="tip" id="tip-prev" role="tooltip">Previous note <kbd>←</kbd></span></button>
+          <span class="notes-count"></span>
+          <button type="button" data-move="1" aria-label="Next note" aria-describedby="tip-next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="tip" id="tip-next" role="tooltip">Next note <kbd>→</kbd></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="h-history">
     <div class="section-head">
       <h2 id="h-history" class="h2">Technical history</h2>
@@ -250,5 +277,8 @@
 </div>
 <script src="js/site.js"></script>
 <script src="js/work.js"></script>
+<script src="js/feedback-config.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/notes-deck.js"></script>
 </body>
 </html>
