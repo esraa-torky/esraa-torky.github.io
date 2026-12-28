@@ -167,7 +167,7 @@ textarea.fb-fld{resize:none}
 .say-links .go{text-decoration:none}
 .say-ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--line-2);border-radius:980px;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
 .say-ghost:hover{border-color:var(--ink);color:var(--ink)}
-.say-desk{position:relative;flex-shrink:0;width:500px;height:200px;border-radius:16px;overflow:hidden;background-color:var(--bg-warm);background-image:radial-gradient(#E3D9CB 1.2px,transparent 1.2px);background-size:22px 22px}
+.say-desk{display:block;text-decoration:none;color:inherit;position:relative;flex-shrink:0;width:500px;height:200px;border-radius:16px;overflow:hidden;background-color:var(--bg-warm);background-image:radial-gradient(#E3D9CB 1.2px,transparent 1.2px);background-size:22px 22px}
 .say-desk .sheet{position:absolute;left:44px;top:30px;width:380px;height:140px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.07)}
 .say-desk .sheet.a{transform:rotate(4deg) translate(12px,4px)}
 .say-desk .sheet.b{transform:rotate(-3deg) translate(-8px,4px)}
@@ -294,3 +294,8 @@ textarea.fb-fld{resize:none}
 .grab .fb-honest{align-self:flex-end;margin-bottom:-4px}
 .fb-was{margin:12px 0 0;font-size:14px;color:#3A3A3C}
 .fb-was b{color:var(--ink)}
+
+/* The paper note on the home card opens the notes too */
+.say-desk .sheet.c{transition:transform .2s ease-out}
+@media (hover:hover){.say-desk:hover .sheet.c{transform:rotate(-1deg) translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.say-desk .sheet.c{transition:none}}
