@@ -307,4 +307,9 @@ textarea.fb-fld{resize:none}
 /* Ways to the notes and to the cards */
 .fb-read{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;box-sizing:border-box}
 .fb-read .arrow{width:16px;height:16px}
-.w-hero .hello-note{align-self:flex-start;margin:0 0 0 -8px}
+
+/* Work hero: one handwritten line with both ways in */
+.hero-note{margin:4px 0 0;font:600 26px/1.3 var(--hand);color:#3A3A3C;transform:rotate(-2deg);transform-origin:left}
+.hero-note a{display:inline-block;padding:8px 2px;color:var(--accent);text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.hero-note a:hover{color:var(--ink)}
+@media (max-width:600px){.hero-note{font-size:24px}}
