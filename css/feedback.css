@@ -303,3 +303,8 @@ textarea.fb-fld{resize:none}
 .say-desk .sheet.c{transition:transform .2s ease-out}
 @media (hover:hover){.say-desk:hover .sheet.c{transform:rotate(-1deg) translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.say-desk .sheet.c{transition:none}}
+
+/* Ways to the notes and to the cards */
+.fb-read{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;box-sizing:border-box}
+.fb-read .arrow{width:16px;height:16px}
+.w-hero .hello-note{align-self:flex-start;margin:0 0 0 -8px}

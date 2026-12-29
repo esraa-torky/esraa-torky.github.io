@@ -210,8 +210,8 @@
       endHead.querySelector('h2').textContent = 'Thank you' + (first ? ', ' + first : '') + '!';
       endHead.querySelector('p').textContent = s.show === 'private' ? 'your note is just for me' : 'here’s how your note will look on my site';
       var cta = endActs.querySelector('.fb-cta');
-      cta.href = s.show === 'private' ? 'work.html' : 'work.html#feedback';
-      cta.firstChild.textContent = s.show === 'private' ? 'See my work ' : 'See where it goes ';
+      cta.href = 'work.html#feedback';
+      cta.firstChild.textContent = s.show === 'private' ? 'Read the notes ' : 'See where it goes ';
     }
     psst.textContent = k === 'end' ? 'thank you, that made my day!' : 'psst, it’s anonymous if you want';
     wire();
