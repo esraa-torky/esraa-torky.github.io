@@ -141,6 +141,9 @@ textarea.fb-fld{resize:none}
 .notes-main{display:flex;flex-direction:column;align-items:center;gap:24px}
 .notes-deck{position:relative;width:520px;max-width:100%;height:390px}
 .notes-deck .pnote{position:absolute;inset:0}
+/* The deck grows to its longest note: a hidden copy measures it */
+.notes-deck{min-height:390px}
+.notes-deck .pnote.probe{inset:0 0 auto 0;height:auto;min-height:390px;visibility:hidden;pointer-events:none}
 .notes-deck .pnote.back{pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .notes-deck .pnote.back:nth-child(1){transform:translate(16px,6px) rotate(4deg)}
 .notes-deck .pnote.back:nth-child(2){transform:translate(-14px,6px) rotate(-3deg)}
@@ -212,6 +215,7 @@ textarea.fb-fld{resize:none}
   .pnote{padding:28px 24px 20px}
   .pn-quote{font-size:17px}
   .notes-deck{height:460px}
+  .notes-deck,.notes-deck .pnote.probe{min-height:420px}
   .notes-box{padding:24px 16px}
   .notes-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .notes-filter::-webkit-scrollbar{display:none}
@@ -219,7 +223,7 @@ textarea.fb-fld{resize:none}
   .pn-badge{width:40px;height:40px;right:16px;top:16px}
   .pn-badge svg{width:20px;height:20px}
   .pn-rel{padding-right:48px}
-  .pn-quote,.pn-words{padding-right:40px}
+  .pn-quote,.pn-words{padding-right:0}
   .say-card{padding:24px 20px}
   .say-desk .sheet{left:16px;right:16px;width:auto}
   .say-desk .sheet.c{left:20px;right:12px}

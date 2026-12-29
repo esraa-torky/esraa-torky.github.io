@@ -37,6 +37,7 @@
     for (var b = 0; b < 2; b++) h += paper('back', b === 1 ? '<span class="tape" aria-hidden="true"></span>' : '').replace('class="pnote back"', 'class="pnote back"' + (b >= backs ? ' hidden' : ''));
     h += '<article class="pnote top" aria-label="Note ' + (at + 1) + ' of ' + n + '"><span class="tape" aria-hidden="true"></span>' + NOTES.noteHTML(list[at], true) + '</article>';
     deck.innerHTML = h;
+    fit();
     count.textContent = (at + 1) + ' of ' + n;
     prev.disabled = at === 0;
     next.disabled = at === n - 1;
@@ -45,6 +46,28 @@
     if (document.activeElement === prev && prev.disabled) next.focus();
     drag(deck.querySelector('.pnote.top'));
   }
+
+  // Size the paper to the longest note in this group, so long notes never spill
+  // out and the arrows stay put while you move between notes.
+  var fitFor = '';
+  function fit() {
+    var key = kind + '|' + deck.clientWidth + '|' + list.length;
+    if (!list.length) { deck.style.height = ''; fitFor = ''; return; }
+    if (key === fitFor) return;
+    var probe = document.createElement('article');
+    probe.className = 'pnote top probe';
+    probe.setAttribute('aria-hidden', 'true');
+    deck.appendChild(probe);
+    var tallest = 0;
+    list.forEach(function (n) {
+      probe.innerHTML = '<span class="tape"></span>' + NOTES.noteHTML(n, true);
+      tallest = Math.max(tallest, probe.offsetHeight);
+    });
+    deck.removeChild(probe);
+    deck.style.height = tallest + 'px';
+    fitFor = key;
+  }
+  window.addEventListener('resize', function () { if (list.length) fit(); });
 
   function step(d) {
     var to = at + d;
