@@ -49,6 +49,20 @@ Commit and push. The cards are now live.
   - `private`: just for you. It is never shown, even if you tick it.
 - To hide a note again, untick it. To remove it for good, delete the row.
 
+## Visitor count
+
+The same script also counts visits. Only you can see them, in the sheet.
+
+- Each visit adds a row to the **Visits** tab: when, the country, the first page they opened,
+  and whether this browser is new. A visit is counted once, however many pages they open.
+- The **Countries** tab adds it up: total visits, new visitors, how many countries,
+  and visits per country. Both tabs are made for you on the first visit.
+- The country comes from the visitor's time zone. No IP address, name or ID is stored.
+  Someone travelling with their phone still set to home time counts as home.
+- **To stop counting yourself**, open `https://esraa-torky.github.io/?me` once
+  in each browser you use (phone and laptop). That browser is then skipped.
+- Visits from previewing the files on your computer are never counted.
+
 ## If you change the script later
 
 Use **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
